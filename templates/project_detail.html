@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 40px auto; padding: 20px; background: white; border-radius: 10px;">
+    <h1>{{ project.title }}</h1>
+    
+    {% if project.image %}
+    <img src="{{ project.image.url }}" alt="{{ project.title }}" style="width: 100%; border-radius: 10px; margin: 20px 0;">
+    {% endif %}
+    
+    <p style="font-size: 18px; line-height: 1.6;">{{ project.description }}</p>
+    
+    <p><strong>Technologies Used:</strong> {{ project.technology_used }}</p>
+    
+    {% if project.github_link %}
+    <a href="{{ project.github_link }}" target="_blank" style="display: inline-block; background: #24292e; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; margin-top: 15px;">
+        🔗 View on GitHub
+    </a>
+    {% endif %}
+    
+    <br><br>
+    <a href="{% url 'project_list' %}" style="color: #007bff;">← Back to All Projects</a>
+</div>
+{% endblock %}
